@@ -1,10 +1,10 @@
-# Konfigurasi hacdias/webdav (v6). Mount ke /etc/webdav/config.yml di container.
+# hacdias/webdav (v6). Mounted to /etc/webdav/config.yml in the container.
+# {env}NAME reads the value from the environment variable NAME (set in docker-compose.yml from .env).
 address: 0.0.0.0
 port: 6065
 directory: /data
 
 users:
-  - username: stardew
-    # Ganti dengan hash bcrypt dari password kamu (lihat README bagian "Buat hash password")
-    password: "{bcrypt}GANTI_DENGAN_HASH_BCRYPT"
+  - username: "{env}WEBDAV_USERNAME"
+    password: "{env}WEBDAV_PASSWORD"
     permissions: CRUD

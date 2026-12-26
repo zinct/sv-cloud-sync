@@ -4,9 +4,8 @@ services:
     container_name: stardew-webdav
     restart: unless-stopped
     environment:
-      - WD_USERS_0_USERNAME=${WEBDAV_USERNAME}
-      - WD_USERS_0_PASSWORD=${WEBDAV_PASSWORD_HASH}
-      - WD_USERS_0_PERMISSIONS=CRUD
+      - WEBDAV_USERNAME=${WEBDAV_USERNAME}
+      - WEBDAV_PASSWORD=${WEBDAV_PASSWORD_HASH}
     volumes:
       - ./src/config.yml:/etc/webdav/config.yml:ro
       - ./data:/data
