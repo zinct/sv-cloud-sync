@@ -1,4 +1,0 @@
-# Caddy otomatis mengurus sertifikat HTTPS (Let's Encrypt) untuk domain di .env
-{$DOMAIN} {
-	reverse_proxy webdav:6065
-}
