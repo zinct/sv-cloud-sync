@@ -1,0 +1,34 @@
+services:
+  webdav:
+    image: ghcr.io/hacdias/webdav:latest
+    container_name: stardew-webdav
+    restart: unless-stopped
+    environment:
+      - WD_USERS_0_USERNAME=${WEBDAV_USERNAME}
+      - WD_USERS_0_PASSWORD=${WEBDAV_PASSWORD_HASH}
+      - WD_USERS_0_PERMISSIONS=CRUD
+    volumes:
+      - ./src/config.yml:/etc/webdav/config.yml:ro
+      - ./data:/data
+    ports:
+      - "127.0.0.1:${WEBDAV_HOST_PORT}:6065"
+
+  caddy:
+    image: caddy:2
+    container_name: stardew-caddy
+    restart: unless-stopped
+    depends_on:
+      - webdav
+    ports:
+      - "80:80"
+      - "443:443"
+    environment:
+      - DOMAIN=${DOMAIN}
+    volumes:
+      - ./src/Caddyfile:/etc/caddy/Caddyfile:ro
+      - caddy_data:/data
+      - caddy_config:/config
+
+volumes:
+  caddy_data:
+  caddy_config:

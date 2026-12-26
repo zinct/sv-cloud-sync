@@ -1,0 +1,10 @@
+# Konfigurasi hacdias/webdav (v6). Mount ke /etc/webdav/config.yml di container.
+address: 0.0.0.0
+port: 6065
+directory: /data
+
+users:
+  - username: stardew
+    # Ganti dengan hash bcrypt dari password kamu (lihat README bagian "Buat hash password")
+    password: "{bcrypt}GANTI_DENGAN_HASH_BCRYPT"
+    permissions: CRUD
